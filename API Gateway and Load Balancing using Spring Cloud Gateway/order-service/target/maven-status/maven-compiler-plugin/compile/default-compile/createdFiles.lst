@@ -1,0 +1,11 @@
+fsad\order\client\ProductClient.class
+fsad\order\model\Order.class
+fsad\order\OrderServiceApplication.class
+fsad\order\repo\OrderRepository.class
+fsad\order\service\OrderService.class
+fsad\order\client\ProductClient$ProductPayload.class
+fsad\order\web\GlobalExceptionHandler.class
+fsad\order\web\ApiError.class
+fsad\order\web\OrderController.class
+fsad\order\web\ResourceNotFoundException.class
+fsad\order\dto\CreateOrderRequest.class

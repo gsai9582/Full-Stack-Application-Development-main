@@ -1,0 +1,12 @@
+com\fsad\productmanagement\repository\ProductRepository.class
+com\fsad\productmanagement\controller\ProductController.class
+com\fsad\productmanagement\dto\ProductResponse.class
+com\fsad\productmanagement\service\impl\ProductServiceImpl.class
+com\fsad\productmanagement\entity\Product.class
+com\fsad\productmanagement\service\ProductService.class
+com\fsad\productmanagement\config\OpenApiConfig.class
+com\fsad\productmanagement\dto\ProductRequest.class
+com\fsad\productmanagement\exception\GlobalExceptionHandler.class
+com\fsad\productmanagement\ProductManagementApplication.class
+com\fsad\productmanagement\exception\ResourceNotFoundException.class
+com\fsad\productmanagement\exception\ApiError.class

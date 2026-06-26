@@ -1,0 +1,11 @@
+fsad\product\repo\ProductRepository.class
+fsad\product\web\ConflictException.class
+fsad\product\web\ResourceNotFoundException.class
+fsad\product\web\ApiError.class
+fsad\product\service\ProductService.class
+fsad\product\dto\ProductCreateRequest.class
+fsad\product\dto\ProductUpdateRequest.class
+fsad\product\model\Product.class
+fsad\product\web\ProductController.class
+fsad\product\web\GlobalExceptionHandler.class
+fsad\product\ProductServiceApplication.class

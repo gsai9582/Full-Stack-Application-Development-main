@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ai-generated-api
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: ai-generated-api
+  template:
+    metadata:
+      labels:
+        app: ai-generated-api
+    spec:
+      containers:
+        - name: api
+          image: your-registry/ai-generated-api:1.0.0
+          ports:
+            - containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ai-generated-api
+spec:
+  selector:
+    app: ai-generated-api
+  ports:
+    - port: 80
+      targetPort: 8080
+  type: ClusterIP
+

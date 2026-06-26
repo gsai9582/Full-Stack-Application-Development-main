@@ -1,0 +1,17 @@
+com\vibecloud\inventory\InventoryServiceApplication.class
+com\vibecloud\inventory\repository\ProductRepository.class
+com\vibecloud\inventory\repository\UserRepository.class
+com\vibecloud\inventory\model\User.class
+com\vibecloud\inventory\service\ProductService.class
+com\vibecloud\inventory\config\SecurityConfig.class
+com\vibecloud\inventory\exception\GlobalExceptionHandler.class
+com\vibecloud\inventory\dto\LoginRequest.class
+com\vibecloud\inventory\security\UserDetailsServiceImpl.class
+com\vibecloud\inventory\dto\RegisterRequest.class
+com\vibecloud\inventory\controller\ProductController.class
+com\vibecloud\inventory\dto\AuthResponse.class
+com\vibecloud\inventory\dto\ProductRequest.class
+com\vibecloud\inventory\security\JwtAuthenticationFilter.class
+com\vibecloud\inventory\controller\AuthController.class
+com\vibecloud\inventory\model\Product.class
+com\vibecloud\inventory\security\JwtTokenProvider.class

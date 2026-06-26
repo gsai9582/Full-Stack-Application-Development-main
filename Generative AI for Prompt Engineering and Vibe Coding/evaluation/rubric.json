@@ -1,0 +1,24 @@
+{
+  "metrics": [
+    {"name": "correctness", "weight": 0.3, "checks": [
+      {"id": "has_endpoints", "pattern": "@app\\.(get|post|put|delete)\\(.*\/api\/"},
+      {"id": "has_models", "pattern": "class .*\\(BaseModel\\)"},
+      {"id": "has_validation", "pattern": "Field\\("},
+      {"id": "has_errors", "pattern": "HTTPException"}
+    ]},
+    {"name": "security", "weight": 0.25, "checks": [
+      {"id": "has_auth", "pattern": "Depends\\(require_"},
+      {"id": "has_least_leak", "pattern": "stacktrace|traceback"}
+    ]},
+    {"name": "maintainability", "weight": 0.2, "checks": [
+      {"id": "uses_dto", "pattern": "class .*Out|class .*In"}
+    ]},
+    {"name": "efficiency", "weight": 0.15, "checks": [
+      {"id": "reasonable_size", "pattern": "\n\n"}
+    ]},
+    {"name": "real_world_usefulness", "weight": 0.1, "checks": [
+      {"id": "has_crud", "pattern": "create_product|update_product|delete_product"}
+    ]}
+  ]
+}
+

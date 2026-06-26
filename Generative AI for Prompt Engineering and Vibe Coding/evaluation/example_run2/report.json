@@ -1,0 +1,173 @@
+{
+  "generated_at": "2026-05-10T18:32:21.382010Z",
+  "plan_file": "prompts/plan_v1.md",
+  "evaluated_artifact": "product-catalog-api",
+  "results": [
+    {
+      "provider": "Generic prompt (baseline)",
+      "language": "python-fastapi",
+      "total_score": 0.325,
+      "metric_breakdown": {
+        "correctness": {
+          "weight": 0.3,
+          "score": 0.25,
+          "checks": [
+            {
+              "id": "has_endpoints",
+              "matched": true
+            },
+            {
+              "id": "has_models",
+              "matched": false
+            },
+            {
+              "id": "has_validation",
+              "matched": false
+            },
+            {
+              "id": "has_errors",
+              "matched": false
+            }
+          ],
+          "matched": 1,
+          "total": 4
+        },
+        "security": {
+          "weight": 0.25,
+          "score": 0.0,
+          "checks": [
+            {
+              "id": "has_auth",
+              "matched": false
+            },
+            {
+              "id": "has_least_leak",
+              "matched": false
+            }
+          ],
+          "matched": 0,
+          "total": 2
+        },
+        "maintainability": {
+          "weight": 0.2,
+          "score": 0.0,
+          "checks": [
+            {
+              "id": "uses_dto",
+              "matched": false
+            }
+          ],
+          "matched": 0,
+          "total": 1
+        },
+        "efficiency": {
+          "weight": 0.15,
+          "score": 1.0,
+          "checks": [
+            {
+              "id": "reasonable_size",
+              "matched": true
+            }
+          ],
+          "matched": 1,
+          "total": 1
+        },
+        "real_world_usefulness": {
+          "weight": 0.1,
+          "score": 1.0,
+          "checks": [
+            {
+              "id": "has_crud",
+              "matched": true
+            }
+          ],
+          "matched": 1,
+          "total": 1
+        }
+      }
+    },
+    {
+      "provider": "Optimized prompt (role + constraints)",
+      "language": "python-fastapi",
+      "total_score": 0.875,
+      "metric_breakdown": {
+        "correctness": {
+          "weight": 0.3,
+          "score": 1.0,
+          "checks": [
+            {
+              "id": "has_endpoints",
+              "matched": true
+            },
+            {
+              "id": "has_models",
+              "matched": true
+            },
+            {
+              "id": "has_validation",
+              "matched": true
+            },
+            {
+              "id": "has_errors",
+              "matched": true
+            }
+          ],
+          "matched": 4,
+          "total": 4
+        },
+        "security": {
+          "weight": 0.25,
+          "score": 0.5,
+          "checks": [
+            {
+              "id": "has_auth",
+              "matched": true
+            },
+            {
+              "id": "has_least_leak",
+              "matched": false
+            }
+          ],
+          "matched": 1,
+          "total": 2
+        },
+        "maintainability": {
+          "weight": 0.2,
+          "score": 1.0,
+          "checks": [
+            {
+              "id": "uses_dto",
+              "matched": true
+            }
+          ],
+          "matched": 1,
+          "total": 1
+        },
+        "efficiency": {
+          "weight": 0.15,
+          "score": 1.0,
+          "checks": [
+            {
+              "id": "reasonable_size",
+              "matched": true
+            }
+          ],
+          "matched": 1,
+          "total": 1
+        },
+        "real_world_usefulness": {
+          "weight": 0.1,
+          "score": 1.0,
+          "checks": [
+            {
+              "id": "has_crud",
+              "matched": true
+            }
+          ],
+          "matched": 1,
+          "total": 1
+        }
+      }
+    }
+  ]
+}

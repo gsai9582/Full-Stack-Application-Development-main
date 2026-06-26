@@ -1,0 +1,16 @@
+{
+  "artifact_name": "product-catalog-api",
+  "outputs": [
+    {
+      "provider": "Generic prompt (baseline)",
+      "language": "python-fastapi",
+      "text": "from fastapi import FastAPI\napp = FastAPI()\n\n@app.post('/api/products')\ndef create_product(payload: dict):\n    return payload\n"
+    },
+    {
+      "provider": "Optimized prompt (role + constraints)",
+      "language": "python-fastapi",
+      "text": "from fastapi import FastAPI, HTTPException, Depends\nfrom pydantic import BaseModel, Field\nfrom uuid import uuid4, UUID\nfrom typing import List\n\napp = FastAPI()\n\nclass ProductIn(BaseModel):\n    name: str = Field(min_length=1, max_length=120)\n    price: float = Field(ge=0)\n    currency: str = Field(min_length=3, max_length=3)\n\nclass ProductOut(ProductIn):\n    id: UUID\n\n# In-memory store for demo\n_DB = {}\n\ndef require_write_auth():\n    # placeholder: validate JWT in real system\n    return True\n\n@app.post('/api/products', response_model=ProductOut)\ndef create_product(payload: ProductIn, _=Depends(require_write_auth)):\n    pid = uuid4()\n    p = payload.model_dump()\n    p['id'] = pid\n    _DB[pid] = p\n    return p\n\n@app.get('/api/products', response_model=List[ProductOut])\ndef list_products():\n    return list(_DB.values())\n\n@app.get('/api/products/{pid}', response_model=ProductOut)\ndef get_product(pid: UUID):\n    if pid not in _DB:\n        raise HTTPException(status_code=404, detail='Not found')\n    return _DB[pid]\n\n@app.put('/api/products/{pid}', response_model=ProductOut)\ndef update_product(pid: UUID, payload: ProductIn, _=Depends(require_write_auth)):\n    if pid not in _DB:\n        raise HTTPException(status_code=404, detail='Not found')\n    p = payload.model_dump()\n    p['id'] = pid\n    _DB[pid] = p\n    return p\n\n@app.delete('/api/products/{pid}')\ndef delete_product(pid: UUID, _=Depends(require_write_auth)):\n    if pid not in _DB:\n        raise HTTPException(status_code=404, detail='Not found')\n    del _DB[pid]\n    return {'deleted': True}\n"
+    }
+  ]
+}
+
