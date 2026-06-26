@@ -1,0 +1,23 @@
+
+C:\Users\gsai9\Downloads\JobPortalSystem>set ERROR_CODE=0 
+
+C:\Users\gsai9\Downloads\JobPortalSystem>if not "" == "" goto OkJHome 
+
+C:\Users\gsai9\Downloads\JobPortalSystem>echo.
+
+
+C:\Users\gsai9\Downloads\JobPortalSystem>echo Error: JAVA_HOME not found in your environment.  1>&2 
+
+C:\Users\gsai9\Downloads\JobPortalSystem>echo Please set the JAVA_HOME variable in your environment to match the  1>&2 
+Error: JAVA_HOME not found in your environment. 
+Please set the JAVA_HOME variable in your environment to match the 
+
+C:\Users\gsai9\Downloads\JobPortalSystem>echo location of your Java installation.  1>&2 
+location of your Java installation. 
+
+C:\Users\gsai9\Downloads\JobPortalSystem>echo.
+
+
+C:\Users\gsai9\Downloads\JobPortalSystem>goto error 
+
+C:\Users\gsai9\Downloads\JobPortalSystem>set ERROR_CODE=1 
